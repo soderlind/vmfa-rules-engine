@@ -92,8 +92,8 @@ class RuleEvaluator {
 		);
 
 		foreach ( $matcher_classes as $class ) {
-			$matcher                               = new $class();
-			$this->matchers[ $matcher->get_type()] = $matcher;
+			$matcher                                = new $class();
+			$this->matchers[ $matcher->get_type() ] = $matcher;
 		}
 
 		/**
@@ -120,9 +120,9 @@ class RuleEvaluator {
 	public function filter_upload_folder( $folder_id, $attachment_id, $metadata ) {
 		$result = $this->evaluate( (int) $attachment_id, is_array( $metadata ) ? $metadata : array() );
 
-		if ( $result && ! empty( $result[ 'folder_id' ] ) ) {
+		if ( $result && ! empty( $result['folder_id'] ) ) {
 			// Verify the matched folder exists.
-			$term = get_term( $result[ 'folder_id' ], self::TAXONOMY );
+			$term = get_term( $result['folder_id'], self::TAXONOMY );
 			if ( $term && ! is_wp_error( $term ) ) {
 				/**
 				 * Action fired after rule-based folder assignment via filter.
@@ -131,9 +131,9 @@ class RuleEvaluator {
 				 * @param int   $folder_id     Assigned folder ID.
 				 * @param array $rule          The matching rule.
 				 */
-				do_action( 'vmfa_rules_engine_folder_assigned', $attachment_id, $result[ 'folder_id' ], $result[ 'rule' ] );
+				do_action( 'vmfa_rules_engine_folder_assigned', $attachment_id, $result['folder_id'], $result['rule'] );
 
-				return (int) $result[ 'folder_id' ];
+				return (int) $result['folder_id'];
 			}
 		}
 
@@ -181,8 +181,8 @@ class RuleEvaluator {
 		// Evaluate rules.
 		$result = $this->evaluate( $attachment_id, $metadata );
 
-		if ( $result && ! empty( $result[ 'folder_id' ] ) ) {
-			$this->assign_folder( $attachment_id, $result[ 'folder_id' ], $result[ 'rule' ] );
+		if ( $result && ! empty( $result['folder_id'] ) ) {
+			$this->assign_folder( $attachment_id, $result['folder_id'], $result['rule'] );
 		}
 
 		return $metadata;
@@ -191,8 +191,8 @@ class RuleEvaluator {
 	/**
 	 * Evaluate all enabled rules against an attachment.
 	 *
-	 * @param int        $attachment_id Attachment ID.
-	 * @param array      $metadata      Attachment metadata (optional, will be fetched if not provided).
+	 * @param int         $attachment_id Attachment ID.
+	 * @param array       $metadata      Attachment metadata (optional, will be fetched if not provided).
 	 * @param string|null $rule_id      Optional specific rule ID to evaluate (null for all rules).
 	 * @return array|null Result with 'folder_id' and 'rule', or null if no match.
 	 */
@@ -209,7 +209,7 @@ class RuleEvaluator {
 			$rule = $this->repository->get( $rule_id );
 			if ( $rule && $this->rule_matches( $rule, $attachment_id, $metadata ) ) {
 				return array(
-					'folder_id' => $rule[ 'folder_id' ],
+					'folder_id' => $rule['folder_id'],
 					'rule'      => $rule,
 				);
 			}
@@ -221,7 +221,7 @@ class RuleEvaluator {
 		foreach ( $rules as $rule ) {
 			if ( $this->rule_matches( $rule, $attachment_id, $metadata ) ) {
 				return array(
-					'folder_id' => $rule[ 'folder_id' ],
+					'folder_id' => $rule['folder_id'],
 					'rule'      => $rule,
 				);
 			}
@@ -241,7 +241,7 @@ class RuleEvaluator {
 	 * @return bool True if all conditions match (AND logic).
 	 */
 	public function rule_matches( $rule, $attachment_id, $metadata ) {
-		$conditions = $rule[ 'conditions' ] ?? array();
+		$conditions = $rule['conditions'] ?? array();
 
 		if ( empty( $conditions ) ) {
 			return false;
@@ -249,7 +249,7 @@ class RuleEvaluator {
 
 		// AND logic: all conditions must match.
 		foreach ( $conditions as $condition ) {
-			$type = $condition[ 'type' ] ?? '';
+			$type = $condition['type'] ?? '';
 
 			if ( ! isset( $this->matchers[ $type ] ) ) {
 				// Unknown condition type, skip (or fail depending on strictness).

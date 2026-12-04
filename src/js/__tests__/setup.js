@@ -100,7 +100,7 @@ vi.mock( '@wordpress/i18n', () => ( {
 	_n: vi.fn( ( single, plural, count ) => ( count === 1 ? single : plural ) ),
 	sprintf: vi.fn( ( format, ...args ) => {
 		let result = format;
-		args.forEach( ( arg, i ) => {
+		args.forEach( ( arg ) => {
 			result = result.replace( /%[sd]/, arg );
 		} );
 		return result;

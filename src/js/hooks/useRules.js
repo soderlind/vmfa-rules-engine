@@ -18,7 +18,7 @@ export function useRules() {
 	const [ error, setError ] = useState( null );
 	const [ isSaving, setIsSaving ] = useState( false );
 
-	const { restUrl, nonce } = window.vmfaRulesEngine || {};
+	const { nonce } = window.vmfaRulesEngine || {};
 
 	/**
 	 * Fetch all rules.
@@ -218,7 +218,7 @@ export function useStats() {
 				headers: { 'X-WP-Nonce': nonce },
 			} );
 			setStats( response );
-		} catch ( err ) {
+		} catch {
 			// Silently fail for stats.
 		} finally {
 			setIsLoading( false );
@@ -427,7 +427,7 @@ export function useUsers() {
 					headers: { 'X-WP-Nonce': nonce },
 				} );
 				setUsers( response );
-			} catch ( err ) {
+			} catch {
 				// Silently fail.
 			} finally {
 				setIsLoading( false );

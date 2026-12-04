@@ -18,47 +18,83 @@ use VirtualMediaFolders\Addon\AbstractSettingsTab;
  */
 class SettingsTab extends AbstractSettingsTab {
 
-	/** @inheritDoc */
+	/**
+	 * Get the settings tab slug.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_tab_slug(): string {
 		return 'rules-engine';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the settings tab label.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_tab_label(): string {
 		return __( 'Rules Engine', 'vmfa-rules-engine' );
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the plugin text domain.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_text_domain(): string {
 		return 'vmfa-rules-engine';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the build directory path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_build_path(): string {
 		return VMFA_RULES_ENGINE_PATH . 'build/';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the build directory URL.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_build_url(): string {
 		return VMFA_RULES_ENGINE_URL . 'build/';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the languages directory path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_languages_path(): string {
 		return VMFA_RULES_ENGINE_PATH . 'languages';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the plugin version.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_plugin_version(): string {
 		return VMFA_RULES_ENGINE_VERSION;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the localized script object name.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_localized_name(): string {
 		return 'vmfaRulesEngine';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the data localized for the admin script.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_localized_data(): array {
 		return array(
 			'restUrl'        => rest_url( 'vmfa-rules/v1/' ),
@@ -85,7 +121,13 @@ class SettingsTab extends AbstractSettingsTab {
 		);
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Render the settings tab container.
+	 *
+	 * @param string $active_tab    Active tab slug.
+	 * @param string $active_subtab Active subtab slug.
+	 * @return void
+	 */
 	public function render_tab( string $active_tab, string $active_subtab ): void {
 		?>
 		<div id="vmfa-rules-engine-app"></div>
@@ -147,16 +189,46 @@ class SettingsTab extends AbstractSettingsTab {
 				'group'       => 'general',
 				'inputType'   => 'select',
 				'options'     => array(
-					array( 'value' => 'image/*', 'label' => __( 'Any image', 'vmfa-rules-engine' ) ),
-					array( 'value' => 'image/jpeg', 'label' => 'JPEG' ),
-					array( 'value' => 'image/png', 'label' => 'PNG' ),
-					array( 'value' => 'image/gif', 'label' => 'GIF' ),
-					array( 'value' => 'image/webp', 'label' => 'WebP' ),
-					array( 'value' => 'image/svg+xml', 'label' => 'SVG' ),
-					array( 'value' => 'video/*', 'label' => __( 'Any video', 'vmfa-rules-engine' ) ),
-					array( 'value' => 'audio/*', 'label' => __( 'Any audio', 'vmfa-rules-engine' ) ),
-					array( 'value' => 'application/pdf', 'label' => 'PDF' ),
-					array( 'value' => 'application/*', 'label' => __( 'Any document', 'vmfa-rules-engine' ) ),
+					array(
+						'value' => 'image/*',
+						'label' => __( 'Any image', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => 'image/jpeg',
+						'label' => 'JPEG',
+					),
+					array(
+						'value' => 'image/png',
+						'label' => 'PNG',
+					),
+					array(
+						'value' => 'image/gif',
+						'label' => 'GIF',
+					),
+					array(
+						'value' => 'image/webp',
+						'label' => 'WebP',
+					),
+					array(
+						'value' => 'image/svg+xml',
+						'label' => 'SVG',
+					),
+					array(
+						'value' => 'video/*',
+						'label' => __( 'Any video', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => 'audio/*',
+						'label' => __( 'Any audio', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => 'application/pdf',
+						'label' => 'PDF',
+					),
+					array(
+						'value' => 'application/*',
+						'label' => __( 'Any document', 'vmfa-rules-engine' ),
+					),
 				),
 			),
 			array(
@@ -217,15 +289,15 @@ class SettingsTab extends AbstractSettingsTab {
 				'placeholder' => '50',
 			),
 			array(
-				'value'       => 'exif_iso',
-				'label'       => __( 'ISO sensitivity', 'vmfa-rules-engine' ),
-				'description' => __( 'Match by ISO sensitivity value from EXIF data', 'vmfa-rules-engine' ),
-				'group'       => 'exif',
-				'inputType'   => 'numeric',
-				'unit'        => 'ISO',
+				'value'        => 'exif_iso',
+				'label'        => __( 'ISO sensitivity', 'vmfa-rules-engine' ),
+				'description'  => __( 'Match by ISO sensitivity value from EXIF data', 'vmfa-rules-engine' ),
+				'group'        => 'exif',
+				'inputType'    => 'numeric',
+				'unit'         => 'ISO',
 				'unitPosition' => 'before',
-				'step'        => 100,
-				'placeholder' => '400',
+				'step'         => 100,
+				'placeholder'  => '400',
 			),
 			array(
 				'value'       => 'exif_shutter_speed',
@@ -243,14 +315,38 @@ class SettingsTab extends AbstractSettingsTab {
 				'group'       => 'exif',
 				'inputType'   => 'select',
 				'options'     => array(
-					array( 'value' => '1', 'label' => __( '1 — Normal (0°)', 'vmfa-rules-engine' ) ),
-					array( 'value' => '2', 'label' => __( '2 — Flipped horizontal', 'vmfa-rules-engine' ) ),
-					array( 'value' => '3', 'label' => __( '3 — Rotated 180°', 'vmfa-rules-engine' ) ),
-					array( 'value' => '4', 'label' => __( '4 — Flipped vertical', 'vmfa-rules-engine' ) ),
-					array( 'value' => '5', 'label' => __( '5 — Transposed (90° CW + flip)', 'vmfa-rules-engine' ) ),
-					array( 'value' => '6', 'label' => __( '6 — Rotated 90° CW', 'vmfa-rules-engine' ) ),
-					array( 'value' => '7', 'label' => __( '7 — Transverse (90° CCW + flip)', 'vmfa-rules-engine' ) ),
-					array( 'value' => '8', 'label' => __( '8 — Rotated 90° CCW', 'vmfa-rules-engine' ) ),
+					array(
+						'value' => '1',
+						'label' => __( '1 — Normal (0°)', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '2',
+						'label' => __( '2 — Flipped horizontal', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '3',
+						'label' => __( '3 — Rotated 180°', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '4',
+						'label' => __( '4 — Flipped vertical', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '5',
+						'label' => __( '5 — Transposed (90° CW + flip)', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '6',
+						'label' => __( '6 — Rotated 90° CW', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '7',
+						'label' => __( '7 — Transverse (90° CCW + flip)', 'vmfa-rules-engine' ),
+					),
+					array(
+						'value' => '8',
+						'label' => __( '8 — Rotated 90° CCW', 'vmfa-rules-engine' ),
+					),
 				),
 			),
 			// ── IPTC / XMP ───────────────────────────────────────────────────────────

@@ -133,6 +133,24 @@ $transition-duration: 0.2s;
 }
 
 /* Rule Item */
+.vmfa-rule-item__name {
+	font-weight: 600;
+	color: $color-text;
+}
+
+.vmfa-rule-item__folder {
+	color: $color-text-muted;
+	font-size: 13px;
+}
+
+.vmfa-rule-item__conditions {
+	display: flex;
+	align-items: center;
+	gap: $spacing-sm;
+	font-size: 12px;
+	color: $color-text-muted;
+}
+
 .vmfa-rule-item {
 	display: flex;
 	align-items: center;
@@ -186,24 +204,6 @@ $transition-duration: 0.2s;
 	margin-bottom: $spacing-xs;
 }
 
-.vmfa-rule-item__name {
-	font-weight: 600;
-	color: $color-text;
-}
-
-.vmfa-rule-item__folder {
-	color: $color-text-muted;
-	font-size: 13px;
-}
-
-.vmfa-rule-item__conditions {
-	display: flex;
-	align-items: center;
-	gap: $spacing-sm;
-	font-size: 12px;
-	color: $color-text-muted;
-}
-
 .vmfa-rule-item__no-conditions {
 	color: $color-warning;
 }
@@ -231,6 +231,7 @@ $transition-duration: 0.2s;
 		}
 	}
 
+	/* stylelint-disable-next-line no-descending-specificity -- Other component. */
 	.components-button {
 		min-width: auto;
 	}
@@ -290,6 +291,7 @@ $transition-duration: 0.2s;
 	margin-top: $spacing-md;
 	margin-bottom: $spacing-md;
 
+	/* stylelint-disable-next-line no-descending-specificity -- Other component. */
 	.components-flex {
 		align-items: flex-end;
 		gap: $spacing-sm;
@@ -408,6 +410,7 @@ $transition-duration: 0.2s;
 
 	// Allow the outer row (type + value area + trash) to wrap on narrow screens,
 	// but keep the inner value-input flex (operator + inputs + unit) on one line.
+	/* stylelint-disable-next-line no-descending-specificity -- Other component. */
 	> .components-flex {
 		flex-wrap: wrap;
 	}

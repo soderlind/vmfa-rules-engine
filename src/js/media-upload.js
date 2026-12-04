@@ -3,8 +3,6 @@
  *
  * Hooks into WordPress media uploader to refresh the media library
  * after uploads are processed by the rules engine.
- *
- * @package VmfaRulesEngine
  */
 
 ( function () {
@@ -43,7 +41,9 @@
 				window.vmfRefreshMediaLibrary();
 			} else {
 				// Fallback: dispatch the folders-updated event.
-				window.dispatchEvent( new CustomEvent( 'vmf:folders-updated' ) );
+				window.dispatchEvent(
+					new CustomEvent( 'vmf:folders-updated' )
+				);
 			}
 			refreshTimer = null;
 		}, 500 );
