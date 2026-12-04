@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- With Virtual Media Folders 2.3.4+, the Media Library no longer reloads the open folder after each upload. Virtual Media Folders now updates folder counts and removes files that a rule moved elsewhere, and the reload could hide uploads still in progress.
+
+### Changed
+
+- Tested up to WordPress 7.2.
+
 ## [1.8.0] - 2026-10-26
 
 ### Changed

@@ -65,9 +65,8 @@
 
 			// Listen for file upload success.
 			this.uploader.bind( 'FileUploaded', function () {
-				// Schedule a refresh after the rules engine processes the upload.
-				// The rules engine runs on wp_generate_attachment_metadata filter,
-				// which happens after the file is uploaded but before this callback.
+				// Rules run via the parent plugin's vmfo_upload_folder filter
+				// before this callback. Only loaded with Virtual Media Folders < 2.3.4.
 				scheduleRefresh();
 			} );
 		};

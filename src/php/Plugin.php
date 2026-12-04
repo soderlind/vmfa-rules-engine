@@ -129,6 +129,12 @@ final class Plugin extends AbstractPlugin {
 			return;
 		}
 
+		// Virtual Media Folders 2.3.4+ refreshes counts and removes uploads moved by rules itself.
+		// Reloading the folder here would also drop the tiles of uploads still in progress.
+		if ( defined( 'VMFO_VERSION' ) && version_compare( VMFO_VERSION, '2.3.4', '>=' ) ) {
+			return;
+		}
+
 		$asset_file = VMFA_RULES_ENGINE_PATH . 'build/media-upload.asset.php';
 
 		if ( ! file_exists( $asset_file ) ) {
