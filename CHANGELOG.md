@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.2] - 2026-12-04
+
+### Changed
+
+- Minimum WordPress version is now 7.0.
+- Updated dependencies, including major updates to `@wordpress/scripts` 36, `@wordpress/element` 8, `@wordpress/icons` 15, `@wordpress/components` 43, Vitest 5, jsdom 30 and PHPUnit 12.
+- Updated GitHub Actions (`actions/checkout` v7, `actions/setup-node` v7) and the release build now uses Node.js 24.
+
 ## [1.8.1] - 2026-12-04
 
 ### Fixed

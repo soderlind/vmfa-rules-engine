@@ -51,7 +51,7 @@ import { PreviewModal } from './PreviewModal';
  * @param {Function} props.onToggle Toggle handler.
  * @param {Function} props.onScan   Scan handler for single rule.
  * @param {Array}    props.folders  Available folders.
- * @return {JSX.Element} Sortable rule item.
+ * @return {Element} Sortable rule item.
  */
 function SortableRuleItem( {
 	rule,
@@ -157,7 +157,7 @@ function SortableRuleItem( {
  *
  * @param {Object} props       Component props.
  * @param {Object} props.stats Stats data.
- * @return {JSX.Element} Stats card.
+ * @return {Element} Stats card.
  */
 function StatsCard( { stats } ) {
 	if ( ! stats ) {
@@ -209,7 +209,7 @@ function StatsCard( { stats } ) {
 /**
  * Main Rules Panel component.
  *
- * @return {JSX.Element} Rules panel.
+ * @return {Element} Rules panel.
  */
 export function RulesPanel() {
 	const {
@@ -365,6 +365,7 @@ export function RulesPanel() {
 	const handleDeleteRule = useCallback(
 		async ( id ) => {
 			if (
+				// eslint-disable-next-line no-alert
 				! window.confirm( strings.deleteConfirm || 'Are you sure?' )
 			) {
 				return;
@@ -393,7 +394,7 @@ export function RulesPanel() {
 					strings.saveSuccess || 'Rule saved successfully.'
 				);
 				setTimeout( () => setSuccessMessage( '' ), 3000 );
-			} catch ( err ) {
+			} catch {
 				// Error handled in hook.
 			}
 		},
@@ -601,8 +602,8 @@ export function RulesPanel() {
 					title={
 						scanningRule
 							? __( 'Scan with Rule', 'vmfa-rules-engine' ) +
-							  ': ' +
-							  scanningRule.name
+								': ' +
+								scanningRule.name
 							: __( 'Scan Options', 'vmfa-rules-engine' )
 					}
 					onRequestClose={ () => {

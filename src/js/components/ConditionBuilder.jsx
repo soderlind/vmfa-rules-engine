@@ -92,7 +92,7 @@ const NUMERIC_OPERATORS = [
  * @param {Function} props.onChange  Change handler.
  * @param {Function} props.onRemove  Remove handler.
  * @param {Array}    props.users     Available users for author condition.
- * @return {JSX.Element} Condition row.
+ * @return {Element} Condition row.
  */
 function ConditionRow( { condition, index, onChange, onRemove, users } ) {
 	const { conditionTypes = [] } = window.vmfaRulesEngine || {};
@@ -127,7 +127,7 @@ function ConditionRow( { condition, index, onChange, onRemove, users } ) {
 	/**
 	 * Render value input based on condition type.
 	 *
-	 * @return {JSX.Element} Value input.
+	 * @return {Element} Value input.
 	 */
 	const renderValueInput = () => {
 		if ( ! conditionType ) {
@@ -434,9 +434,7 @@ function ConditionRow( { condition, index, onChange, onRemove, users } ) {
 								value={ condition.value ?? '' }
 								step={ numStep }
 								min={ 0 }
-								placeholder={
-									conditionType.placeholder || ''
-								}
+								placeholder={ conditionType.placeholder || '' }
 								onChange={ ( val ) =>
 									handleValueChange( 'value', val )
 								}
@@ -569,7 +567,9 @@ function ConditionRow( { condition, index, onChange, onRemove, users } ) {
 		const groups = {};
 		for ( const ct of conditionTypes ) {
 			const g = ct.group || 'general';
-			if ( ! groups[ g ] ) groups[ g ] = [];
+			if ( ! groups[ g ] ) {
+				groups[ g ] = [];
+			}
 			groups[ g ].push( ct );
 		}
 
@@ -578,7 +578,11 @@ function ConditionRow( { condition, index, onChange, onRemove, users } ) {
 				value={ condition.type }
 				onChange={ ( e ) => handleTypeChange( e.target.value ) }
 				className="components-select-control__input vmfa-condition-type-select"
-				style={ { height: '40px', padding: '0 8px', minWidth: '200px' } }
+				style={ {
+					height: '40px',
+					padding: '0 8px',
+					minWidth: '200px',
+				} }
 			>
 				<option value="">
 					{ __( 'Select condition…', 'vmfa-rules-engine' ) }
@@ -628,7 +632,7 @@ function ConditionRow( { condition, index, onChange, onRemove, users } ) {
  * @param {Object}   props            Component props.
  * @param {Array}    props.conditions Current conditions.
  * @param {Function} props.onChange   Change handler.
- * @return {JSX.Element} Condition builder.
+ * @return {Element} Condition builder.
  */
 export function ConditionBuilder( { conditions, onChange } ) {
 	const { users } = useUsers();
