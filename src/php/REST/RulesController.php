@@ -366,11 +366,11 @@ class RulesController extends WP_REST_Controller {
 		);
 
 		if ( $request->get_param( 'mime_type' ) ) {
-			$args[ 'mime_type' ] = $request->get_param( 'mime_type' );
+			$args['mime_type'] = $request->get_param( 'mime_type' );
 		}
 
 		if ( $request->get_param( 'rule_id' ) ) {
-			$args[ 'rule_id' ] = $request->get_param( 'rule_id' );
+			$args['rule_id'] = $request->get_param( 'rule_id' );
 		}
 
 		$results = $this->batch_processor->preview( $args );
@@ -390,14 +390,14 @@ class RulesController extends WP_REST_Controller {
 		);
 
 		if ( $request->get_param( 'mime_type' ) ) {
-			$args[ 'mime_type' ] = $request->get_param( 'mime_type' );
+			$args['mime_type'] = $request->get_param( 'mime_type' );
 		}
 
 		// If specific attachment IDs provided, use them.
 		$attachment_ids = $request->get_param( 'attachment_ids' );
 		if ( ! empty( $attachment_ids ) ) {
-			$args[ 'post__in' ] = array_map( 'absint', $attachment_ids );
-			unset( $args[ 'unassigned_only' ] );
+			$args['post__in'] = array_map( 'absint', $attachment_ids );
+			unset( $args['unassigned_only'] );
 		}
 
 		$results = $this->batch_processor->apply( $args );
@@ -415,11 +415,11 @@ class RulesController extends WP_REST_Controller {
 		$stats = $this->batch_processor->get_stats();
 
 		// Add rules count.
-		$rules            = $this->repository->get_all();
-		$stats[ 'rules' ] = count( $rules );
+		$rules          = $this->repository->get_all();
+		$stats['rules'] = count( $rules );
 
-		$enabled_rules            = $this->repository->get_enabled();
-		$stats[ 'rules_enabled' ] = count( $enabled_rules );
+		$enabled_rules          = $this->repository->get_enabled();
+		$stats['rules_enabled'] = count( $enabled_rules );
 
 		return rest_ensure_response( $stats );
 	}

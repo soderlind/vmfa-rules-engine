@@ -35,12 +35,20 @@ final class Plugin extends AbstractPlugin {
 	 */
 	private ?SettingsTab $settings_tab = null;
 
-	/** @inheritDoc */
+	/**
+	 * Get the plugin text domain.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_text_domain(): string {
 		return 'vmfa-rules-engine';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the main plugin file path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_plugin_file(): string {
 		return VMFA_RULES_ENGINE_FILE;
 	}

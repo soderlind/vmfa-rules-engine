@@ -13,7 +13,7 @@
  * @link    https://github.com/soderlind/wordpress-plugin-github-updater
  */
 
-namespace Soderlind\WordPress;
+namespace Soderlind\WordPress; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- Shared updater library namespace.
 
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
@@ -41,20 +41,23 @@ final class GitHubUpdater {
 		string $name_regex = '',
 		string $branch = 'main',
 	): void {
-		add_action( 'init', static function () use ( $github_url, $plugin_file, $plugin_slug, $name_regex, $branch ): void {
-			try {
-				$checker = PucFactory::buildUpdateChecker( $github_url, $plugin_file, $plugin_slug );
-				$checker->setBranch( $branch );
+		add_action(
+			'init',
+			static function () use ( $github_url, $plugin_file, $plugin_slug, $name_regex, $branch ): void {
+				try {
+					$checker = PucFactory::buildUpdateChecker( $github_url, $plugin_file, $plugin_slug );
+					$checker->setBranch( $branch );
 
-				if ( '' !== $name_regex ) {
-					$checker->getVcsApi()->enableReleaseAssets( $name_regex );
-				}
-			} catch ( \Exception $e ) {
-				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-					error_log( 'GitHubUpdater (' . $plugin_slug . '): ' . $e->getMessage() );
+					if ( '' !== $name_regex ) {
+						$checker->getVcsApi()->enableReleaseAssets( $name_regex );
+					}
+				} catch ( \Exception $e ) {
+					if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+						// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+						error_log( 'GitHubUpdater (' . $plugin_slug . '): ' . $e->getMessage() );
+					}
 				}
 			}
-		} );
+		);
 	}
 }

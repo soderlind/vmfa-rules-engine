@@ -65,7 +65,7 @@ class ExifShutterSpeedMatcher implements MatcherInterface {
 		// Handle fractional notation like "1/1000".
 		if ( str_contains( $value, '/' ) ) {
 			[ $numerator, $denominator ] = explode( '/', $value, 2 );
-			$denominator = (float) $denominator;
+			$denominator                 = (float) $denominator;
 			if ( 0.0 === $denominator ) {
 				return null;
 			}
