@@ -3,7 +3,7 @@ Contributors: flavflavor
 Donate link: https://developer.developer.developer.developer.developer.developer.developer/
 Tags: media library, virtual folders, automation, rules engine, media organization
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 1.8.0
 License: GPLv2 or later
