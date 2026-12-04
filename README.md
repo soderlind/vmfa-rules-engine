@@ -36,7 +36,7 @@ Turn "Default folder for uploads" into a powerful rule system. Automatically ass
 
 ## Requirements
 
-- WordPress 6.8+
+- WordPress 7.0+
 - PHP 8.3+
 - [Virtual Media Folders](https://wordpress.org/plugins/virtual-media-folders/) plugin (parent plugin)
 

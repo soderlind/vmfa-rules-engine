@@ -2,10 +2,10 @@
 Contributors: flavflavor
 Donate link: https://developer.developer.developer.developer.developer.developer.developer/
 Tags: media library, virtual folders, automation, rules engine, media organization
-Requires at least: 6.8
+Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,10 @@ Each imported file will be evaluated against your rules and assigned to the matc
 4. Batch processing results
 
 == Changelog ==
+
+= 1.8.2 =
+* Changed: Minimum WordPress version is now 7.0.
+* Changed: Updated dependencies, including @wordpress/scripts 36, @wordpress/element 8, @wordpress/icons 15, @wordpress/components 43, Vitest 5 and PHPUnit 12.
 
 = 1.8.1 =
 * Fixed: With Virtual Media Folders 2.3.4+, the Media Library no longer reloads the open folder after each upload. The reload could hide uploads still in progress.
