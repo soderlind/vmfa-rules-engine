@@ -24,16 +24,23 @@ import { ConditionBuilder } from './ConditionBuilder';
 /**
  * Rule Editor component.
  *
- * @param {Object}   props          Component props.
- * @param {Object}   props.rule     Rule to edit (null for new rule).
- * @param {Array}    props.folders  Available folders.
- * @param {Function} props.onSave   Save handler.
- * @param {Function} props.onCancel Cancel handler.
- * @param {boolean}  props.isSaving Whether saving is in progress.
+ * @param {Object}   props                 Component props.
+ * @param {Object}   props.rule            Rule to edit (null for new rule).
+ * @param {Array}    props.folders         Available folders.
+ * @param {Function} props.onSave          Save handler.
+ * @param {Function} props.onCancel        Cancel handler.
+ * @param {boolean}  props.isSaving        Whether saving is in progress.
  * @param {Function} props.onFoldersChange Callback when folders list changes.
- * @return {JSX.Element} Rule editor modal.
+ * @return {Element} Rule editor modal.
  */
-export function RuleEditor( { rule, folders, onSave, onCancel, isSaving, onFoldersChange } ) {
+export function RuleEditor( {
+	rule,
+	folders,
+	onSave,
+	onCancel,
+	isSaving,
+	onFoldersChange,
+} ) {
 	const [ name, setName ] = useState( '' );
 	const [ folderId, setFolderId ] = useState( '' );
 	const [ conditions, setConditions ] = useState( [] );
@@ -268,9 +275,7 @@ export function RuleEditor( { rule, folders, onSave, onCancel, isSaving, onFolde
 			setIsCreateFolderOpen( false );
 
 			// Get the new folder ID
-			const createdFolderId = response?.id
-				? String( response.id )
-				: null;
+			const createdFolderId = response?.id ? String( response.id ) : null;
 
 			// Notify parent to refresh folders and wait for result
 			if ( onFoldersChange ) {
@@ -343,13 +348,17 @@ export function RuleEditor( { rule, folders, onSave, onCancel, isSaving, onFolde
 				) }
 
 				<div className="vmfa-rule-editor__folder-select">
-					<label className="vmfa-rule-editor__folder-label">
+					<label
+						className="vmfa-rule-editor__folder-label"
+						htmlFor="vmfa-rule-editor-folder"
+					>
 						{ strings.targetFolder ||
 							__( 'Target Folder', 'vmfa-rules-engine' ) }
 					</label>
 					<Flex align="flex-end" gap={ 2 }>
 						<FlexItem>
 							<SelectControl
+								id="vmfa-rule-editor-folder"
 								value={ folderId }
 								options={ getFolderOptions() }
 								onChange={ setFolderId }

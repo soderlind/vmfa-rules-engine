@@ -32,7 +32,7 @@ import { chevronDown } from '@wordpress/icons';
  * @param {Function} props.onLoadMore    Load more handler.
  * @param {boolean}  props.isProcessing  Whether processing is in progress.
  * @param {boolean}  props.isLoadingMore Whether loading more items.
- * @return {JSX.Element} Preview modal.
+ * @return {Element} Preview modal.
  */
 export function PreviewModal( {
 	results,
