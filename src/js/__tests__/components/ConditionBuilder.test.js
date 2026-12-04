@@ -4,7 +4,7 @@
  * @package
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 /**
  * Get default value for a condition type.
@@ -72,7 +72,7 @@ function validateCondition( condition ) {
 			} else {
 				try {
 					new RegExp( condition.value );
-				} catch ( e ) {
+				} catch {
 					errors.push( 'Invalid regex pattern' );
 				}
 			}
@@ -603,10 +603,14 @@ describe( 'parseShutterSpeed (inline helper)', () => {
 	 * @return {number|null} Parsed seconds value or null.
 	 */
 	function parseShutterSpeed( value ) {
-		if ( ! value || ! value.trim() ) return null;
+		if ( ! value || ! value.trim() ) {
+			return null;
+		}
 		if ( value.includes( '/' ) ) {
 			const [ num, den ] = value.split( '/' ).map( Number );
-			if ( ! den ) return null;
+			if ( ! den ) {
+				return null;
+			}
 			return num / den;
 		}
 		const f = parseFloat( value );

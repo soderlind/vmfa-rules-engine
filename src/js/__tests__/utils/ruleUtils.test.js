@@ -88,7 +88,7 @@ function findMatchingRule( rules, attachment ) {
 					try {
 						const regex = new RegExp( condition.value, 'i' );
 						return regex.test( attachment.filename );
-					} catch ( e ) {
+					} catch {
 						return false;
 					}
 
