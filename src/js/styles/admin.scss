@@ -96,7 +96,9 @@ $transition-duration: 0.2s;
 
 /* Rules Card */
 .vmfa-rules-card {
+
 	.components-card__header {
+
 		h2 {
 			margin: 0;
 			font-size: 16px;
@@ -236,6 +238,7 @@ $transition-duration: 0.2s;
 
 /* Rule Editor Modal */
 .vmfa-rule-editor-modal {
+
 	.components-modal__content {
 		min-width: 600px;
 		max-width: 800px;
@@ -246,13 +249,14 @@ $transition-duration: 0.2s;
 
 	.components-text-control__input,
 	.components-select-control__input {
+
 		&.has-error {
 			border-color: $color-error-stroke;
 		}
 	}
 
 	// Style error messages in help text as red
-	.has-error+.components-base-control__help,
+	.has-error + .components-base-control__help,
 	.components-base-control.has-error .components-base-control__help {
 		color: $color-error;
 	}
@@ -292,6 +296,7 @@ $transition-duration: 0.2s;
 	}
 
 	.components-flex-item {
+
 		&:first-child {
 			flex: 1;
 		}
@@ -333,6 +338,7 @@ $transition-duration: 0.2s;
 
 /* Create Folder Modal */
 .vmfa-create-folder-modal {
+
 	.components-modal__content {
 		min-width: 400px;
 	}
@@ -437,6 +443,7 @@ $transition-duration: 0.2s;
 
 /* Preview Modal */
 .vmfa-preview-modal {
+
 	.components-modal__content {
 		min-width: 700px;
 		max-width: 900px;
@@ -476,6 +483,7 @@ $transition-duration: 0.2s;
 	margin-bottom: $spacing-lg;
 
 	&--collapsed {
+
 		summary {
 			cursor: pointer;
 			padding: $spacing-sm;
@@ -652,12 +660,14 @@ $transition-duration: 0.2s;
 }
 
 .vmfa-preview-stat--success {
+
 	.vmfa-preview-stat-value {
 		color: $color-success;
 	}
 }
 
 .vmfa-preview-stat--error {
+
 	.vmfa-preview-stat-value {
 		color: $color-error;
 	}
